@@ -1,0 +1,298 @@
+
+===============================================
+ 1) Activate venv (if available) 
+===============================================
+If venv is already active, this step is skipped.
+
+✔ Virtual environment activated.
+
+===============================================
+ 2) Run unit tests (pytest)
+===============================================
+...........                                                              [100%]
+11 passed in 0.01s
+✔ Pytest passed.
+
+
+===============================================
+ 3) Run evaluation script (evaluate.py)
+===============================================
+Evaluation finished
+Total items: 10
+Precision@1: 1.0000 (10/10)
+Coverage:    1.0000 (10/10)
+
+Sample predictions (first 10):
+{'item_id': 'A01', 'raw_name': 'TOMATOES 1kg pack', 'predicted_id': 1, 'confidence': 1.0, 'true_id': 1, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A02', 'raw_name': 'onion red 500g', 'predicted_id': 2, 'confidence': 1.0, 'true_id': 2, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A03', 'raw_name': 'gralic peeled 100 g', 'predicted_id': 3, 'confidence': 1.0, 'true_id': 3, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A04', 'raw_name': 'milk full cream 1 L', 'predicted_id': 4, 'confidence': 1.0, 'true_id': 4, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A05', 'raw_name': 'extra virgin olive oil 500ml', 'predicted_id': 5, 'confidence': 1.0, 'true_id': 5, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A06', 'raw_name': 'jeera seeds 50 g', 'predicted_id': 6, 'confidence': 1.0, 'true_id': 6, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A07', 'raw_name': 'white sugar 2kg', 'predicted_id': 7, 'confidence': 1.0, 'true_id': 7, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A08', 'raw_name': 'plain flour 1kg', 'predicted_id': 8, 'confidence': 0.941, 'true_id': 8, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A09', 'raw_name': 'butter unslt 250 g', 'predicted_id': 9, 'confidence': 1.0, 'true_id': 9, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+{'item_id': 'A10', 'raw_name': 'rice long grain 5 kg', 'predicted_id': 10, 'confidence': 1.0, 'true_id': 10, 'correct': True, 'backend': 'rapidfuzz', 'low_confidence': False}
+✔ Evaluation complete.
+
+
+===============================================
+ 4) ONNX quick-check
+===============================================
+✔ ONNX model found at: models/ingredient_classifier.onnx
+Running onnx_infer smoke test...
+{'raw': 'Tomato', 'pred_id': 1, 'pred_name': 'Tomato', 'score': 0.16855783760547638}
+
+
+===============================================
+ 5) Build Docker image
+===============================================
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.02kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 156B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.10-slim@sha256:c299e10e0070171113f9a1f109dd05e7e634fa94589b056e0e87bb22b2b382a2
+#5 resolve docker.io/library/python:3.10-slim@sha256:c299e10e0070171113f9a1f109dd05e7e634fa94589b056e0e87bb22b2b382a2 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 12.81kB 0.6s done
+#6 DONE 0.6s
+
+#7 [2/5] RUN apt-get update &&     apt-get install -y --no-install-recommends locales &&     sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen || true &&     locale-gen en_US.UTF-8 &&     update-locale LANG=en_US.UTF-8 &&     rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] COPY . /app
+#9 DONE 0.0s
+
+#10 [5/5] RUN pip install --no-cache-dir -r requirements.txt
+#10 1.176 Collecting fastapi==0.110.0
+#10 1.294   Downloading fastapi-0.110.0-py3-none-any.whl (92 kB)
+#10 1.336      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.1/92.1 kB 2.3 MB/s eta 0:00:00
+#10 1.399 Collecting uvicorn[standard]==0.30.0
+#10 1.415   Downloading uvicorn-0.30.0-py3-none-any.whl (62 kB)
+#10 1.440      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 2.5 MB/s eta 0:00:00
+#10 1.514 Collecting pytest==8.2.0
+#10 1.539   Downloading pytest-8.2.0-py3-none-any.whl (339 kB)
+#10 1.782      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 339.2/339.2 kB 1.4 MB/s eta 0:00:00
+#10 2.934 Collecting rapidfuzz==3.8.1
+#10 2.948   Downloading rapidfuzz-3.8.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.6 MB)
+#10 3.611      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 2.4 MB/s eta 0:00:00
+#10 3.862 Collecting pandas==2.2.3
+#10 3.881   Downloading pandas-2.2.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (66.5 MB)
+#10 30.70      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.5/66.5 MB 2.8 MB/s eta 0:00:00
+#10 31.00 Collecting scikit-learn==1.4.2
+#10 31.02   Downloading scikit_learn-1.4.2-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (11.5 MB)
+#10 35.09      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 2.8 MB/s eta 0:00:00
+#10 35.46 Collecting numpy==1.24.4
+#10 35.48   Downloading numpy-1.24.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.0 MB)
+#10 41.77      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 2.0 MB/s eta 0:00:00
+#10 42.08 Collecting onnx==1.14.1
+#10 42.10   Downloading onnx-1.14.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (15.0 MB)
+#10 47.00      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.0/15.0 MB 3.2 MB/s eta 0:00:00
+#10 47.16 Collecting onnxruntime==1.16.0
+#10 47.17   Downloading onnxruntime-1.16.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (5.6 MB)
+#10 48.93      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 3.2 MB/s eta 0:00:00
+#10 49.23 Collecting skl2onnx==1.15.0
+#10 49.25   Downloading skl2onnx-1.15.0-py2.py3-none-any.whl (294 kB)
+#10 49.34      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.7/294.7 kB 3.3 MB/s eta 0:00:00
+#10 49.58 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4
+#10 49.59   Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+#10 49.74      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 463.6/463.6 kB 3.2 MB/s eta 0:00:00
+#10 49.77 Collecting typing-extensions>=4.8.0
+#10 49.78   Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+#10 49.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.6/44.6 kB 4.3 MB/s eta 0:00:00
+#10 49.85 Collecting starlette<0.37.0,>=0.36.3
+#10 49.86   Downloading starlette-0.36.3-py3-none-any.whl (71 kB)
+#10 49.90      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.5/71.5 kB 1.9 MB/s eta 0:00:00
+#10 49.97 Collecting click>=7.0
+#10 49.98   Downloading click-8.3.1-py3-none-any.whl (108 kB)
+#10 50.01      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 108.3/108.3 kB 3.4 MB/s eta 0:00:00
+#10 50.04 Collecting h11>=0.8
+#10 50.05   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 50.24 Collecting websockets>=10.4
+#10 50.25   Downloading websockets-15.0.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (182 kB)
+#10 50.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 182.3/182.3 kB 3.4 MB/s eta 0:00:00
+#10 50.66 Collecting httptools>=0.5.0
+#10 50.68   Downloading httptools-0.7.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (440 kB)
+#10 50.81      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 440.5/440.5 kB 3.3 MB/s eta 0:00:00
+#10 50.97 Collecting watchfiles>=0.13
+#10 50.99   Downloading watchfiles-1.1.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (449 kB)
+#10 51.13      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 449.9/449.9 kB 3.1 MB/s eta 0:00:00
+#10 51.18 Collecting python-dotenv>=0.13
+#10 51.19   Downloading python_dotenv-1.2.1-py3-none-any.whl (21 kB)
+#10 51.27 Collecting pyyaml>=5.1
+#10 51.29   Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (740 kB)
+#10 51.52      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 740.6/740.6 kB 3.2 MB/s eta 0:00:00
+#10 51.62 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0
+#10 51.64   Downloading uvloop-0.22.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.6 MB)
+#10 52.77      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 3.2 MB/s eta 0:00:00
+#10 52.82 Collecting exceptiongroup>=1.0.0rc8
+#10 52.83   Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+#10 52.87 Collecting pluggy<2.0,>=1.5
+#10 52.88   Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+#10 52.92 Collecting tomli>=1
+#10 52.94   Downloading tomli-2.3.0-py3-none-any.whl (14 kB)
+#10 52.96 Collecting iniconfig
+#10 52.97   Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+#10 53.03 Collecting packaging
+#10 53.04   Downloading packaging-25.0-py3-none-any.whl (66 kB)
+#10 53.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.5/66.5 kB 3.8 MB/s eta 0:00:00
+#10 53.13 Collecting python-dateutil>=2.8.2
+#10 53.14   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#10 53.21      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 3.4 MB/s eta 0:00:00
+#10 53.25 Collecting tzdata>=2022.7
+#10 53.27   Downloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)
+#10 53.38      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 347.8/347.8 kB 3.4 MB/s eta 0:00:00
+#10 53.46 Collecting pytz>=2020.1
+#10 53.47   Downloading pytz-2025.2-py2.py3-none-any.whl (509 kB)
+#10 53.63      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 509.2/509.2 kB 3.3 MB/s eta 0:00:00
+#10 53.70 Collecting threadpoolctl>=2.0.0
+#10 53.72   Downloading threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+#10 53.97 Collecting scipy>=1.6.0
+#10 53.98   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.5 MB)
+#10 65.04      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.5/35.5 MB 3.2 MB/s eta 0:00:00
+#10 65.12 Collecting joblib>=1.2.0
+#10 65.13   Downloading joblib-1.5.2-py3-none-any.whl (308 kB)
+#10 65.23      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 308.4/308.4 kB 3.3 MB/s eta 0:00:00
+#10 65.55 Collecting protobuf>=3.20.2
+#10 65.57   Downloading protobuf-6.33.1-cp39-abi3-manylinux2014_aarch64.whl (324 kB)
+#10 65.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 324.4/324.4 kB 3.3 MB/s eta 0:00:00
+#10 65.72 Collecting sympy
+#10 65.73   Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#10 67.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 3.2 MB/s eta 0:00:00
+#10 67.75 Collecting coloredlogs
+#10 67.76   Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+#10 67.77      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 kB 3.8 MB/s eta 0:00:00
+#10 67.80 Collecting flatbuffers
+#10 67.81   Downloading flatbuffers-25.9.23-py2.py3-none-any.whl (30 kB)
+#10 68.12 Collecting onnxconverter-common>=1.7.0
+#10 68.14   Downloading onnxconverter_common-1.16.0-py2.py3-none-any.whl (89 kB)
+#10 68.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.5/89.5 kB 3.5 MB/s eta 0:00:00
+#10 68.22 Collecting annotated-types>=0.6.0
+#10 68.24   Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+#10 69.53 Collecting pydantic-core==2.41.5
+#10 69.54   Downloading pydantic_core-2.41.5-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.9 MB)
+#10 70.14      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 3.2 MB/s eta 0:00:00
+#10 70.18 Collecting typing-inspection>=0.4.2
+#10 70.20   Downloading typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+#10 70.24 Collecting six>=1.5
+#10 70.26   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 70.32 Collecting anyio<5,>=3.4.0
+#10 70.34   Downloading anyio-4.12.0-py3-none-any.whl (113 kB)
+#10 70.37      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.4/113.4 kB 3.5 MB/s eta 0:00:00
+#10 70.47 Collecting humanfriendly>=9.1
+#10 70.48   Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+#10 70.51      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.8/86.8 kB 3.6 MB/s eta 0:00:00
+#10 70.53 Collecting mpmath<1.4,>=1.1.0
+#10 70.55   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#10 70.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 3.1 MB/s eta 0:00:00
+#10 70.77 Collecting idna>=2.8
+#10 70.79   Downloading idna-3.11-py3-none-any.whl (71 kB)
+#10 70.81      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.0/71.0 kB 3.2 MB/s eta 0:00:00
+#10 70.99 Installing collected packages: pytz, mpmath, flatbuffers, websockets, uvloop, tzdata, typing-extensions, tomli, threadpoolctl, sympy, six, rapidfuzz, pyyaml, python-dotenv, protobuf, pluggy, packaging, numpy, joblib, iniconfig, idna, humanfriendly, httptools, h11, click, annotated-types, uvicorn, typing-inspection, scipy, python-dateutil, pydantic-core, onnx, exceptiongroup, coloredlogs, scikit-learn, pytest, pydantic, pandas, onnxruntime, onnxconverter-common, anyio, watchfiles, starlette, skl2onnx, fastapi
+#10 81.98 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 81.98 Successfully installed annotated-types-0.7.0 anyio-4.12.0 click-8.3.1 coloredlogs-15.0.1 exceptiongroup-1.3.1 fastapi-0.110.0 flatbuffers-25.9.23 h11-0.16.0 httptools-0.7.1 humanfriendly-10.0 idna-3.11 iniconfig-2.3.0 joblib-1.5.2 mpmath-1.3.0 numpy-1.24.4 onnx-1.14.1 onnxconverter-common-1.16.0 onnxruntime-1.16.0 packaging-25.0 pandas-2.2.3 pluggy-1.6.0 protobuf-6.33.1 pydantic-2.12.5 pydantic-core-2.41.5 pytest-8.2.0 python-dateutil-2.9.0.post0 python-dotenv-1.2.1 pytz-2025.2 pyyaml-6.0.3 rapidfuzz-3.8.1 scikit-learn-1.4.2 scipy-1.15.3 six-1.17.0 skl2onnx-1.15.0 starlette-0.36.3 sympy-1.14.0 threadpoolctl-3.6.0 tomli-2.3.0 typing-extensions-4.15.0 typing-inspection-0.4.2 tzdata-2025.2 uvicorn-0.30.0 uvloop-0.22.1 watchfiles-1.1.1 websockets-15.0.1
+#10 82.08 
+#10 82.08 [notice] A new release of pip is available: 23.0.1 -> 25.3
+#10 82.08 [notice] To update, run: pip install --upgrade pip
+#10 DONE 82.6s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 11.1s done
+#11 exporting manifest sha256:fc0bf27d024eb8106588295ad92fe067bf97bde022c88d4b51315bebf1ffc381
+#11 exporting manifest sha256:fc0bf27d024eb8106588295ad92fe067bf97bde022c88d4b51315bebf1ffc381 done
+#11 exporting config sha256:80c854885af82a663a9f80842c1a535fbe3ec62b4ee2a11d5a68fd5bedc7d75a done
+#11 exporting attestation manifest sha256:c7ab6cb29e615cfc676e711b4baa37d4b5f6e3139d299c21c6c96bfdbfb1f8d3 done
+#11 exporting manifest list sha256:cf1ff5ad128166780dc099f02e8ad1ebccee64da2afc467c30de3d49d7d5792d done
+#11 naming to docker.io/library/menuwise-matcher:latest done
+#11 unpacking to docker.io/library/menuwise-matcher:latest
+#11 unpacking to docker.io/library/menuwise-matcher:latest 5.0s done
+#11 DONE 16.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x03lkuab2es7y3y12h5ksxlrn
+✔ Docker build complete.
+
+
+===============================================
+ 6) Remove old container (if exists)
+===============================================
+menuwise-run
+✔ Old container removed (if any).
+
+
+===============================================
+ 7) Run container (detached)
+===============================================
+5c323b0bf264246460dfcdfd95d1803da57033feef2308979d1cc6e646f029af
+✔ Container started.
+
+Recent logs:
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+
+===============================================
+ 8) Smoke Tests (curl)
+===============================================
+→ /health
+{"status":"ok","onnx_available":true}
+
+→ /version
+{"service":"ingredient-matcher","matcher":"matcher_rapidfuzz","onnx":true,"threshold":0.3}
+
+→ POST /match
+{"ingredient_id":1,"confidence":1.0,"low_confidence":false,"backend":"rapidfuzz"}
+
+→ POST /match_batch
+[{"raw_name":"TOMATOES 1kg pack","ingredient_id":1,"confidence":1.0,"low_confidence":false,"backend":"rapidfuzz"},{"raw_name":"jeera seeds 50 g","ingredient_id":6,"confidence":1.0,"low_confidence":false,"backend":"rapidfuzz"}]
+
+→ POST /explain (top-3)
+{"raw_name":"jeera seeds 50 g","backend":"rapidfuzz","top_k":[{"ingredient_id":6,"name":"cumin seeds","score":0.625},{"ingredient_id":9,"name":"unsalted butter","score":0.3870967741935484},{"ingredient_id":7,"name":"granulated sugar","score":0.375}]}
+
+
+===============================================
+ 9) Container logs (last 200 lines)
+===============================================
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     192.168.65.1:47637 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.65.1:65155 - "GET /version HTTP/1.1" 200 OK
+INFO:     192.168.65.1:49892 - "POST /match HTTP/1.1" 200 OK
+INFO:     192.168.65.1:42701 - "POST /match_batch HTTP/1.1" 200 OK
+INFO:     192.168.65.1:27902 - "POST /explain HTTP/1.1" 200 OK
+
+
+===============================================
+ ✔ All tasks completed successfully
+===============================================
+If any step failed, scroll above for the error details.
+
+Helpful next steps:
+ • If pytest failed → inspect tests/ directory
+ • If /match returned 500 → run: docker logs -f menuwise-run
+ • If ONNX errors → ensure numpy==1.24.4 & onnx==1.14.1
+

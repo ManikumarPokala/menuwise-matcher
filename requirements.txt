@@ -1,0 +1,18 @@
+fastapi==0.110.0
+uvicorn[standard]==0.30.0
+
+pytest==8.2.0
+
+rapidfuzz==3.8.1
+
+pandas==2.2.3
+
+scikit-learn==1.4.2
+
+# Pin NumPy to <2 so compiled onnxruntime wheels work
+numpy==1.24.4
+
+# ONNX ecosystem (compatible set)
+onnx==1.14.1
+onnxruntime==1.16.0
+skl2onnx==1.15.0
